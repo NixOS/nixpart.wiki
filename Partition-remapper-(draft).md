@@ -32,7 +32,7 @@ Maps the new partitioning layout and has a caching mechanism which only writes d
 
 [![Example remapping of blocks](https://redmoonstudios.org/~aszlig/fdbc/remapper.png)](https://redmoonstudios.org/~aszlig/fdbc/remapper.png)
 
-The above linked figure shows a device consisting of 5 blocks which should be remapped like this:
+The above figure shows a device consisting of 5 blocks which should be remapped like this:
 
  * Block `1` should go to block `4`
  * Block `2` should go to block `3`
