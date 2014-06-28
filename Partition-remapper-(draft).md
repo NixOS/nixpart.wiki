@@ -62,4 +62,4 @@ If our cache is quite small and we have too much overlap between the old and new
 
 ### "Special" file systems
 
-One example that comes in mind is a LUKS container, where it would make sense to randomize data before formatting. In this particular case we could write random data afterwards, because we already know which blocks are used by the new filesystem. But there could be other cases, so let's check that first.
+One example that comes in mind is a LUKS container, where it would make sense to randomize data before formatting. In this particular case we could write random data afterwards, because we already know which blocks are used by the new filesystem. However, there could be other cases, so let's check that first.
