@@ -6,7 +6,7 @@ The remapper is providing a way to (non-destructively) migrate from one partitio
 
 Usually if you want to re-partition your disk or change the filesystem, you'd need to move your data to another storage device, write the new partition table, create the new filesystems and move over the data to the new filesystem.
 
-For `nixos-assimilate` (NixOS/nixpkgs#2079) we need to write the Nix store to the existing filesystem, reboot into the new kernel of the new configuration, move to new partitioning schema and continue booting from the previously written Nix store. Of course, we could just provide a bare minimum configuration expression that is built after re-partitioning, but it would introduce quite a lot of additional complexity and is error-prone, particularly if there are networking failures.
+For [nixos-assimilate](/NixOS/nixpkgs/issues/2079) we need to write the Nix store to the existing filesystem, reboot into the new kernel of the new configuration, move to new partitioning schema and continue booting from the previously written Nix store. Of course, we could just provide a bare minimum configuration expression that is built after re-partitioning, but it would introduce quite a lot of additional complexity and is error-prone, particularly if there are networking failures.
 
 Also it would have the advantage that we can not only use it for just writing the Nix store but to retain existing data, which could be useful in order to being able to roll back to a previously working state.
 
