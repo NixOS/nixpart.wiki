@@ -30,7 +30,7 @@ Maps the new partitioning layout and has a caching mechanism which only writes d
 
 ## Example schema
 
-![Example remapping of blocks](https://redmoonstudios.org/~aszlig/fdbc/remapper.png)
+[![Example remapping of blocks](https://redmoonstudios.org/~aszlig/fdbc/remapper.png)](https://redmoonstudios.org/~aszlig/fdbc/remapper.png)
 
 This shows a device consisting of 5 blocks which should be remapped like this:
 
