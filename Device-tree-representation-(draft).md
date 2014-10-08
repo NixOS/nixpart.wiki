@@ -61,3 +61,47 @@ Cons:
   - Not quite obvious what `physical` and `virtual` actually means
   - Device references are stringly typed
   - Volume order is not clear and would be sorted by a weight value in the implementation
+
+Nix variant 2
+-------------
+
+```Nix
+{
+  clearpart.initlabel = true;
+  clearpart.drives = [ "vda" "vdb" ];
+
+  part.swap1.size = "500M";
+  part.swap1.fsType = "swap";
+  part.swap1.label = "swap1";
+  part.swap1.onDisk = "vda";
+  
+  part.swap2.size = "500M";
+  part.swap2.fsType = "swap";
+  part.swap2.label = "swap1";
+  part.swap2.onDisk = "vda";
+  
+  part.raid1.virtual = true;
+  part.raid1.grow = true;
+  part.raid1.onDisk = "vda";
+  
+  part.raid2.virtual = true;
+  part.raid2.grow = true;
+  part.raid2.onDisk = "vda";
+
+  raid."/".label = "root";
+  raid."/".level = 1;
+  raid."/".device = "md0";
+  raid."/".fsType = "ext4";
+  raid."/".raidDevices = [ "raid1" "raid2" ];
+}
+```
+
+Pros:
+  - Flat nesting hierarchy
+  - Easy to translate from Kickstart syntax
+  - Device ordering is easier to implement by using a list
+
+Cons:
+  - Can't represent the device tree to its full extent
+  - Not very flexible and extension can be tedious
+  - Feels quite imperative
