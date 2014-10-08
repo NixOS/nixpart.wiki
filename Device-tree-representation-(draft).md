@@ -131,7 +131,7 @@ Nix variant 3
     
     root.type = "mdraid";
     root.level = 1;
-    root.devices = [ "vda" "vdb" ];
+    root.devices = [ "raid1" "raid1" ];
   };
 
   storageDevices = {
