@@ -186,7 +186,7 @@ A variation of variant 3, using systemd unitfile-like directives, as suggested b
     swap1.requires = [ "vda.device" ];
 
     swap2.size = "500M";
-    swap2.reuires = [ "vdb.device" ];
+    swap2.requires = [ "vdb.device" ];
   };
 
   mdraidDevices = {
@@ -236,7 +236,7 @@ With partitioning-related attributes in only one module-global attribute:
     
     swap2.type = "partition";
     swap2.size = "500M";
-    swap2.reuires = [ "vdb.disk" ];
+    swap2.requires = [ "vdb.disk" ];
     
     root.type = "mdraid";
     root.level = 1; 
