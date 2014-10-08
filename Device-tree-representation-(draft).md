@@ -61,6 +61,7 @@ Cons:
   - Not quite obvious what `physical` and `virtual` actually means
   - Device references are stringly typed
   - Volume order is not clear and would be sorted by a weight value in the implementation
+  - Physical devices can't be easily distinguished from virtual ones
 
 Nix variant 2
 -------------
