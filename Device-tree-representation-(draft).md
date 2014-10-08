@@ -205,3 +205,52 @@ A variation of variant 3, using systemd unitfile-like directives, as suggested b
   ];
 }
 ```
+
+With partitioning-related attributes in only one module-global attribute:
+
+```nix
+{ 
+  partitions = { 
+    raid1.type = "partition";
+    raid1.grow = true; 
+    raid1.requires = [ "vda.disk" ];
+    raid1.after = [ "swap1.partition" ];
+    
+    raid2.type = "partition";
+    raid2.grow = true; 
+    raid2.requires = [ "vdb.disk" ];
+    raid2.after = [ "swap2.partition" ];
+
+    swap1.type = "partition";
+    swap1.size = "500M";
+    swap1.requires = [ "vda.disk" ];
+    
+    swap2.type = "partition";
+    swap2.size = "500M";
+    swap2.reuires = [ "vdb.disk" ];
+    
+    root.type = "mdraid";
+    root.level = 1; 
+    root.requires = [ "raid1.partition" "raid2.partition" ];
+
+    vda.type = "disk";
+    vda.clear = true;
+    vda.initlabel = true;
+
+    vdb.type = "disk";
+    vdb.clear = true;
+    vdb.initlabel = true;
+  };
+  
+  fileSystems."/" = {
+    label = "root";
+    fsType = "ext4";
+    requires = [ "root.mdraid" ];
+  };
+
+  swapDevices = [
+    { label = "swap1"; requires = [ "swap1.partition" ]; }
+    { label = "swap2"; requires = [ "swap2.partition" ]; }
+  ];
+}
+```
