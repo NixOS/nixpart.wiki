@@ -272,25 +272,25 @@ Remix of variant 3 and 4 (aka variant 5)
   partitions = { 
     raid1.type = "partition";
     raid1.grow = true; 
-    raid1.partOf = [ "vda.disk" ];
+    raid1.isPartOf = [ "vda.disk" ];
     raid1.after = [ "swap1.partition" ];
-    
+
     raid2.type = "partition";
     raid2.grow = true; 
-    raid2.partOf = [ "vdb.disk" ];
+    raid2.isPartOf = [ "vdb.disk" ];
     raid2.after = [ "swap2.partition" ];
 
     swap1.type = "partition";
     swap1.size = "500M";
-    swap1.partOf = [ "vda.disk" ];
-    
+    swap1.isPartOf = [ "vda.disk" ];
+
     swap2.type = "partition";
     swap2.size = "500M";
-    swap2.partOf = [ "vdb.disk" ];
-    
+    swap2.isPartOf = [ "vdb.disk" ];
+
     root.type = "mdraid";
-    root.level = 1; 
-    root.partOf = [ "raid1.partition" "raid2.partition" ];
+    root.level = 1;
+    root.isPartOf = [ "raid1.partition" "raid2.partition" ];
 
     vda.type = "disk";
     vda.clear = true;
@@ -300,7 +300,7 @@ Remix of variant 3 and 4 (aka variant 5)
     vdb.clear = true;
     vdb.initlabel = true;
   };
-  
+
   fileSystems."/" = {
     label = "root";
     fsType = "ext4";
@@ -320,23 +320,23 @@ Types as attribute names, as suggested by [@rbvermaa](/rbvermaa):
 { 
   partitions = { 
     partition.raid1.grow = true; 
-    partition.raid1.partOf = [ "vda.disk" ];
+    partition.raid1.isPartOf = [ "vda.disk" ];
     partition.raid1.after = [ "swap1.partition" ];
-    
+
     partition.raid2.grow = true; 
-    partition.raid2.partOf = [ "vdb.disk" ];
+    partition.raid2.isPartOf = [ "vdb.disk" ];
     partition.raid2.after = [ "swap2.partition" ];
 
     partition.swap1.type = "partition";
     partition.swap1.size = "500M";
-    partition.swap1.partOf = [ "vda.disk" ];
-    
+    partition.swap1.isPartOf = [ "vda.disk" ];
+
     partition.swap2.type = "partition";
     partition.swap2.size = "500M";
-    partition.swap2.partOf = [ "vdb.disk" ];
-    
-    mdraid.root.level = 1; 
-    mdraid.root.partOf = [ "raid1.partition" "raid2.partition" ];
+    partition.swap2.isPartOf = [ "vdb.disk" ];
+
+    mdraid.root.level = 1;
+    mdraid.root.isPartOf = [ "raid1.partition" "raid2.partition" ];
 
     disk.vda.clear = true;
     disk.vda.initlabel = true;
@@ -344,7 +344,7 @@ Types as attribute names, as suggested by [@rbvermaa](/rbvermaa):
     disk.vdb.clear = true;
     disk.vdb.initlabel = true;
   };
-  
+
   fileSystems."/" = {
     label = "root";
     fsType = "ext4";
