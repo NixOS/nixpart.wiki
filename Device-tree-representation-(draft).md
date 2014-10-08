@@ -313,3 +313,47 @@ Remix of variant 3 and 4 (aka variant 5)
   ];
 }
 ```
+
+Types as attribute names, as suggested by [@rbvermaa](/rbvermaa):
+
+```nix
+{ 
+  partitions = { 
+    partition.raid1.grow = true; 
+    partition.raid1.partOf = [ "vda.disk" ];
+    partition.raid1.after = [ "swap1.partition" ];
+    
+    partition.raid2.grow = true; 
+    partition.raid2.partOf = [ "vdb.disk" ];
+    partition.raid2.after = [ "swap2.partition" ];
+
+    partition.swap1.type = "partition";
+    partition.swap1.size = "500M";
+    partition.swap1.partOf = [ "vda.disk" ];
+    
+    partition.swap2.type = "partition";
+    partition.swap2.size = "500M";
+    partition.swap2.partOf = [ "vdb.disk" ];
+    
+    mdraid.root.level = 1; 
+    mdraid.root.partOf = [ "raid1.partition" "raid2.partition" ];
+
+    disk.vda.clear = true;
+    disk.vda.initlabel = true;
+
+    disk.vdb.clear = true;
+    disk.vdb.initlabel = true;
+  };
+  
+  fileSystems."/" = {
+    label = "root";
+    fsType = "ext4";
+    partition = "root.mdraid";
+  };
+
+  swapDevices = [
+    { label = "swap1"; partition = "swap1.partition"; }
+    { label = "swap2"; partition = "swap2.partition"; }
+  ];
+}
+```
