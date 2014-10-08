@@ -20,23 +20,23 @@ Nix version
 {
   storage = {
     partition.raid1.grow = true;
-    partition.raid1.isPartOf = [ "vda.disk" ];
-    partition.raid1.after = [ "swap1.partition" ];
+    partition.raid1.isPartOf = [ "disk.vda" ];
+    partition.raid1.after = [ "partition.swap1" ];
 
     partition.raid2.grow = true;
-    partition.raid2.isPartOf = [ "vdb.disk" ];
-    partition.raid2.after = [ "swap2.partition" ];
+    partition.raid2.isPartOf = [ "disk.vdb" ];
+    partition.raid2.after = [ "partition.swap2" ];
 
     partition.swap1.type = "partition";
     partition.swap1.size = "500M";
-    partition.swap1.isPartOf = [ "vda.disk" ];
+    partition.swap1.isPartOf = [ "disk.vda" ];
 
     partition.swap2.type = "partition";
     partition.swap2.size = "500M";
-    partition.swap2.isPartOf = [ "vdb.disk" ];
+    partition.swap2.isPartOf = [ "disk.vdb" ];
 
     mdraid.root.level = 1;
-    mdraid.root.isPartOf = [ "raid1.partition" "raid2.partition" ];
+    mdraid.root.isPartOf = [ "partition.raid1" "partition.raid2" ];
 
     disk.vda.clear = true;
     disk.vda.initlabel = true;
@@ -48,12 +48,12 @@ Nix version
   fileSystems."/" = {
     label = "root";
     fsType = "ext4";
-    storage = "root.mdraid";
+    storage = "mdraid.root";
   };
 
   swapDevices = [
-    { label = "swap1"; storage = "swap1.partition"; }
-    { label = "swap2"; storage = "swap2.partition"; }
+    { label = "swap1"; storage = "partition.swap1"; }
+    { label = "swap2"; storage = "partition.swap2"; }
   ];
 }
 ```
