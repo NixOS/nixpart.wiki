@@ -263,3 +263,53 @@ With partitioning-related attributes in only one module-global attribute:
   ];
 }
 ```
+
+Remix of variant 3 and 4 (aka variant 5)
+----------------------------------------
+
+```nix
+{ 
+  partitions = { 
+    raid1.type = "partition";
+    raid1.grow = true; 
+    raid1.partOf = [ "vda.disk" ];
+    raid1.after = [ "swap1.partition" ];
+    
+    raid2.type = "partition";
+    raid2.grow = true; 
+    raid2.partOf = [ "vdb.disk" ];
+    raid2.after = [ "swap2.partition" ];
+
+    swap1.type = "partition";
+    swap1.size = "500M";
+    swap1.partOf = [ "vda.disk" ];
+    
+    swap2.type = "partition";
+    swap2.size = "500M";
+    swap2.partOf = [ "vdb.disk" ];
+    
+    root.type = "mdraid";
+    root.level = 1; 
+    root.partOf = [ "raid1.partition" "raid2.partition" ];
+
+    vda.type = "disk";
+    vda.clear = true;
+    vda.initlabel = true;
+
+    vdb.type = "disk";
+    vdb.clear = true;
+    vdb.initlabel = true;
+  };
+  
+  fileSystems."/" = {
+    label = "root";
+    fsType = "ext4";
+    partition = "root.mdraid";
+  };
+
+  swapDevices = [
+    { label = "swap1"; partition = "swap1.partition"; }
+    { label = "swap2"; partition = "swap2.partition"; }
+  ];
+}
+```
