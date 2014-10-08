@@ -21,11 +21,11 @@ Nix version
   storage = {
     partition.raid1.grow = true;
     partition.raid1.isPartOf = [ "disk.vda" ];
-    partition.raid1.after = [ "partition.swap1" ];
+    partition.raid1.after = [ "partition.swap1" ]; # ¹
 
     partition.raid2.grow = true;
     partition.raid2.isPartOf = [ "disk.vdb" ];
-    partition.raid2.after = [ "partition.swap2" ];
+    partition.raid2.after = [ "partition.swap2" ]; # ¹
 
     partition.swap1.type = "partition";
     partition.swap1.size = "500M";
@@ -57,3 +57,5 @@ Nix version
   ];
 }
 ```
+
+  1. *Note that the `after` attribute isn't needed in this case and only for illustration purposes, because by default partitions are ordered by size so on almost all systems, `swap1`/`swap2` will be the first partitions on the disks.*
