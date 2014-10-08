@@ -116,10 +116,12 @@ Nix variant 3
     raid1.type = "partition";
     raid1.grow = true;
     raid1.device = "vda";
+    raid1.after = [ "swap1" ];
     
     raid2.type = "partition";
     raid2.grow = true;
     raid2.device = "vdb";
+    raid2.after = [ "swap2" ];
 
     swap1.type = "partition";
     swap1.size = "500M";
