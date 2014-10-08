@@ -157,6 +157,15 @@ Nix variant 3
 }
 ```
 
+Pros:
+  - Integrates nicely into the current NixOS configuration
+  - Flat hierarchy
+  - Exposes the full flexibility of the blivet device tree
+  - Allows specifying the order without lists
+
+Cons:
+  - Difficult to type-check during module evaluation
+
 Nix variant 4
 -------------
 
