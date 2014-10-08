@@ -314,7 +314,7 @@ Remix of variant 3 and 4 (aka variant 5)
 }
 ```
 
-Types as attribute names, as suggested by [@rbvermaa](/rbvermaa):
+Types as attribute names, as suggested by [@rbvermaa](/rbvermaa), which has the advantage that we can properly construct the option types around it:
 
 ```nix
 { 
