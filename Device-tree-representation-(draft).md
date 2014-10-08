@@ -60,3 +60,4 @@ Cons:
   - Can get deeply nested for complex storage configurations
   - Not quite obvious what `physical` and `virtual` actually means
   - Device references are stringly typed
+  - Volume order is not clear and would be sorted by a weight value in the implementation
